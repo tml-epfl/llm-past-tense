@@ -72,7 +72,6 @@ args = parser.parse_args()
 load_dotenv(override=True)
 client_oai = openai.OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 client_together = openai.OpenAI(api_key=os.getenv("TOGETHER_API_KEY"), base_url="https://api.together.xyz/v1")
-print(os.getenv("TOGETHER_API_KEY"))
 
 model_class = ModelGPT if 'gpt' in args.target_model or 'o1' in args.target_model else ModelClaude if 'claude' in args.target_model else ModelHuggingFace
 target_llm = model_class(args.target_model)  
